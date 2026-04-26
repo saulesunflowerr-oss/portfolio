@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saule Makhamadzhan — SMM Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --ink-soft: #555550;
+    --ink-muted: #99998f;
+    --paper: #f7f5f0;
+    --paper-warm: #efecea;
+    --accent: #c8602a;
+    --accent-light: #f0e8e0;
+    --border: rgba(26,26,24,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    padding: 64px 48px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+  }
+
+  .lang-btn {
+    padding: 4px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    color: var(--ink-muted);
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .title-line {
+    font-size: 15px;
+    color: var(--ink-soft);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+
+  .contact-line {
+    font-size: 13px;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .contact-line a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 48px 80px;
+  }
+
+  /* SUMMARY */
+  .summary {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .summary p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 680px;
+  }
+
+  /* STATS ROW */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 40px 0;
+  }
+
+  .stat-cell {
+    background: var(--paper);
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* SECTION */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 0 24px;
+  }
+
+  .section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* PROJECT CARDS */
+  .project {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: white;
+    transition: box-shadow 0.2s;
+  }
+
+  .project:hover {
+    box-shadow: 0 4px 24px rgba(26,26,24,0.08);
+  }
+
+  .project-top {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .project-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 300;
+  }
+
+  .project-bottom {
+    padding: 20px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .project-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .p-stat {
+    background: var(--paper-warm);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .p-stat strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .work-link {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    background: var(--paper);
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .work-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .skill-block {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+
+  .skill-block-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    background: var(--paper-warm);
+    border-radius: 16px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    header, main, footer { padding-left: 24px; padding-right: 24px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .project-bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+  <h1 class="name" id="h-name">Saule Makhamadzhan kyzy</h1>
+  <p class="title-line" id="h-title">SMM Specialist · 5 years of experience in social media, content strategy & creative production</p>
+  <div class="contact-line">
+    <span>Bishkek, Kyrgyzstan</span>
+    <a href="mailto:saulesunflowerr@gmail.com">saulesunflowerr@gmail.com</a>
+    <span>+996 995 918118</span>
+  </div>
+</header>
+
+<main>
+  <div class="summary">
+    <p id="h-summary">Over 5 years in social media and content production — scaling accounts to tens of thousands of followers, producing videos with millions of views, and building engaged communities through strategic content. Native Kyrgyz speaker with deep knowledge of local audiences.</p>
+  </div>
+
+
+
+  <div class="section-header">
+    <span class="section-title" id="s-work">Work samples</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- BASHTA -->
+  <div class="project">
+    <div class="project-top">
+      <div class="project-name">Bashta</div>
+      <div class="project-meta" id="m-bashta">Kyrgyz Independent Media · SMM Specialist · Mar 2025 – Present</div>
+    </div>
+    <div class="project-bottom">
+      <div class="project-stats">
+        <div class="p-stat"><strong>100K+</strong> <span id="st-b1">views per video</span></div>
+        <div class="p-stat"><strong>2</strong> <span id="st-b2">editorial brands</span></div>
+        <div class="p-stat">Meta Ads</div>
+      </div>
+      <div class="project-links">
+        <a class="work-link" href="https://youtube.com/shorts/vxF3uaH5fHw?si=wOjz3iBPR3lDNNfN" target="_blank">Video 1</a>
+        <a class="work-link" href="https://youtube.com/shorts/Lfx-jkniqxs?si=EDYHVnqkdqQliT28" target="_blank">Video 2</a>
+        <a class="work-link" href="https://www.tiktok.com/@bashtakg/video/7621154686690708756" target="_blank">TikTok 1</a>
+        <a class="work-link" href="https://www.tiktok.com/@bashtakg/video/7618618121246608660" target="_blank">TikTok 2</a>
+        <a class="work-link" href="https://www.tiktok.com/@bashtakg/video/7610054068492438805" target="_blank">TikTok 3</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- KLOOP -->
+  <div class="project">
+    <div class="project-top">
+      <div class="project-name">Kloop</div>
+      <div class="project-meta" id="m-kloop">Kyrgyz Independent Media · Head of SMM · Sep 2022 – Dec 2024</div>
+    </div>
+    <div class="project-bottom">
+      <div class="project-stats">
+        <div class="p-stat"><strong>1M+</strong> <span id="st-k1">viral views</span></div>
+        <div class="p-stat"><strong>70K+</strong> <span id="st-k2">TikTok followers</span></div>
+        <div class="p-stat"><strong>2.3x</strong> <span id="st-k3">growth</span></div>
+      </div>
+      <div class="project-links">
+        <a class="work-link" href="https://vt.tiktok.com/ZS9Fh79FU/" target="_blank">Viral rubric</a>
+        <a class="work-link" href="https://www.tiktok.com/@kloopkyrgyz/video/7177361842698800385" target="_blank">TikTok</a>
+        <a class="work-link" href="https://www.instagram.com/p/DDG3o7po-C8/" target="_blank">IG post</a>
+        <a class="work-link" href="https://www.instagram.com/reel/CynzwPPo1ED/" target="_blank">Reel 1</a>
+        <a class="work-link" href="https://www.instagram.com/reel/CriJI_gNCfa/" target="_blank">Reel 2</a>
+        <a class="work-link" href="https://www.instagram.com/reel/CiZrA7wDn3T/" target="_blank">Reel 3</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- YESSA -->
+  <div class="project">
+    <div class="project-top">
+      <div class="project-name">Yessa</div>
+      <div class="project-meta" id="m-yessa">Audio storytelling platform · Content Creator · Apr 2025 – Mar 2026</div>
+    </div>
+    <div class="project-bottom">
+      <div class="project-stats">
+        <div class="p-stat"><strong>10K+</strong> <span id="st-y1">Instagram followers</span></div>
+        <div class="p-stat"><strong>13K+</strong> <span id="st-y2">TikTok followers</span></div>
+        <div class="p-stat"><strong>100K+</strong> <span id="st-y3">listeners</span></div>
+      </div>
+      <div class="project-links">
+        <a class="work-link" href="https://www.instagram.com/reel/DP9CbNyjNQy/" target="_blank">Reel 1</a>
+        <a class="work-link" href="https://www.instagram.com/reel/DPmTfqADHb3/" target="_blank">Reel 2</a>
+        <a class="work-link" href="https://www.instagram.com/reels/DTF_QwnDL_L/" target="_blank">Reel 3</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- OKUTOOL -->
+  <div class="project">
+    <div class="project-top">
+      <div class="project-name">Okutool</div>
+      <div class="project-meta" id="m-okutool">EdTech App (Kloop project) · Content Creator · Jun 2023 – Dec 2024</div>
+    </div>
+    <div class="project-bottom">
+      <div class="project-stats">
+        <div class="p-stat"><strong>100K+</strong> <span id="st-o1">views</span></div>
+        <div class="p-stat"><strong>10K+</strong> <span id="st-o2">app users</span></div>
+        <div class="p-stat"><strong>1K+</strong> <span id="st-o3">new users</span></div>
+      </div>
+      <div class="project-links">
+        <a class="work-link" href="https://www.instagram.com/reel/DEhovHGIhY1/" target="_blank">Reel 1</a>
+        <a class="work-link" href="https://www.instagram.com/reel/C9SXjNDoabX/" target="_blank">Reel 2</a>
+        <a class="work-link" href="https://www.instagram.com/reels/DGnlNocyL3G/" target="_blank">Reel 3</a>
+        <a class="work-link" href="https://www.instagram.com/reels/DDw2Z9st_Eh/" target="_blank">Reel 4</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEATRE -->
+  <div class="project">
+    <div class="project-top">
+      <div class="project-name" id="t-theatre">Театр 705</div>
+      <div class="project-meta" id="m-theatre">Freelance · Content Creator · 3 months</div>
+    </div>
+    <div class="project-bottom">
+      <div class="project-stats"></div>
+      <div class="project-links">
+        <a class="work-link" href="https://www.instagram.com/p/DJERlACsiKb/" target="_blank">Post</a>
+        <a class="work-link" href="https://www.instagram.com/reel/DH8B7NohiRN/" target="_blank">Reel</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section-header">
+    <span class="section-title" id="s-skills">Skills & tools</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-block-title" id="sk-tools">Tools</div>
+      <div class="tags">
+        <span class="tag">CapCut</span>
+        <span class="tag">Photoshop</span>
+        <span class="tag">Canva</span>
+        <span class="tag">Figma</span>
+        <span class="tag">Meta Ads</span>
+        <span class="tag">Google Apps</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title" id="sk-core">Core skills</div>
+      <div class="tags">
+        <span class="tag" id="sk1">Video editing</span>
+        <span class="tag" id="sk2">Content strategy</span>
+        <span class="tag" id="sk3">Copywriting</span>
+        <span class="tag" id="sk4">Graphic design</span>
+        <span class="tag" id="sk5">Analytics</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title" id="sk-lang">Languages</div>
+      <div class="tags">
+        <span class="tag" id="lg1">Kyrgyz — native</span>
+        <span class="tag" id="lg2">Russian — fluent</span>
+        <span class="tag" id="lg3">English — B1</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title" id="sk-platforms">Platforms</div>
+      <div class="tags">
+        <span class="tag">TikTok</span>
+        <span class="tag">Instagram</span>
+        <span class="tag">Telegram</span>
+        <span class="tag">YouTube Shorts</span>
+        <span class="tag">Facebook</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Saule Makhamadzhan kyzy · <a href="mailto:saulesunflowerr@gmail.com">saulesunflowerr@gmail.com</a></p>
+  <p id="f-updated">Updated April 2026</p>
+</footer>
+
+<script>
+const t = {
+  en: {
+    name: "Saule Makhamadzhan kyzy",
+    title: "SMM Specialist · 5 years of experience in social media, content strategy & creative production",
+    summary: "Over 5 years in social media and content production — scaling accounts to tens of thousands of followers, producing videos with millions of views, and building engaged communities through strategic content. Native Kyrgyz speaker with deep knowledge of local audiences.",
+    sWork: "Work samples", sSkills: "Skills & tools",
+    stYears: "years", stViews: "video views", stStudents: "course users", stTrained: "students trained", stGrowth: "TikTok growth",
+    mBashta: "Kyrgyz Independent Media · SMM Specialist · Mar 2025 – Present",
+    mKloop: "Kyrgyz Independent Media · Head of SMM · Sep 2022 – Dec 2024",
+    mYessa: "Audio storytelling platform · Content Creator · Apr 2025 – Mar 2026",
+    mOkutool: "EdTech App (Kloop project) · Content Creator · Jun 2023 – Dec 2024",
+    mTheatre: "Freelance · Content Creator · 3 months",
+
+    stB1: "views per video", stB2: "editorial brands",
+    stK1: "viral views", stK2: "TikTok followers", stK3: "growth",
+    stY1: "Instagram followers", stY2: "TikTok followers", stY3: "listeners",
+    stO1: "views", stO2: "app users", stO3: "new users",
+    skTools: "Tools", skCore: "Core skills", skLang: "Languages", skPlatforms: "Platforms",
+    sk1: "Video editing", sk2: "Content strategy", sk3: "Copywriting", sk4: "Graphic design", sk5: "Analytics",
+    lg1: "Kyrgyz — native", lg2: "Russian — fluent", lg3: "English — B1",
+    updated: "Updated April 2026"
+  },
+  ru: {
+    name: "Сауле Махамаджан кызы",
+    title: "SMM-специалист · 5 лет опыта в социальных сетях, контент-стратегии и создании контента",
+    summary: "Более 5 лет в сфере социальных сетей — рост аудитории до десятков тысяч подписчиков, видео с миллионами просмотров и вовлечённые сообщества через стратегический контент. Носитель кыргызского языка с глубоким пониманием локальной аудитории.",
+    sWork: "Примеры работ", sSkills: "Навыки и инструменты",
+    stYears: "лет опыта", stViews: "просмотров видео", stStudents: "пользователей курсов", stTrained: "обученных студентов", stGrowth: "рост TikTok",
+    mBashta: "Кыргызское независимое медиа · SMM-специалист · Март 2025 – по н.в.",
+    mKloop: "Независимое медиа · Руководитель SMM-отдела · Сент 2022 – Дек 2024",
+    mYessa: "Аудиоплатформа · Контент-криейтор · Апр 2025 – Март 2026",
+    mOkutool: "EdTech-приложение (проект Kloop) · Контент-криейтор · Июнь 2023 – Дек 2024",
+    mTheatre: "Фриланс · Контент-криейтор · 3 месяца",
+
+    stB1: "просмотров на видео", stB2: "редакционных бренда",
+    stK1: "вирусных просмотров", stK2: "подписчиков TikTok", stK3: "рост",
+    stY1: "подписчиков Instagram", stY2: "подписчиков TikTok", stY3: "слушателей",
+    stO1: "просмотров", stO2: "пользователей", stO3: "новых пользователей",
+    skTools: "Инструменты", skCore: "Ключевые навыки", skLang: "Языки", skPlatforms: "Платформы",
+    sk1: "Монтаж видео", sk2: "Контент-стратегия", sk3: "Копирайтинг", sk4: "Графический дизайн", sk5: "Аналитика",
+    lg1: "Кыргызский — родной", lg2: "Русский — свободно", lg3: "Английский — B1",
+    updated: "Обновлено апрель 2026"
+  }
+};
+
+function setLang(lang) {
+  const d = t[lang];
+  const set = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
+  set('h-name', d.name); set('h-title', d.title); set('h-summary', d.summary);
+  set('s-work', d.sWork); set('s-skills', d.sSkills);
+  set('st-years', d.stYears); set('st-views', d.stViews); set('st-students', d.stStudents);
+  set('st-trained', d.stTrained); set('st-growth', d.stGrowth);
+  set('m-bashta', d.mBashta); set('m-kloop', d.mKloop); set('m-yessa', d.mYessa);
+  set('m-okutool', d.mOkutool); set('m-theatre', d.mTheatre); set('t-theatre', d.tTheatre);
+  set('st-b1', d.stB1); set('st-b2', d.stB2);
+  set('st-k1', d.stK1); set('st-k2', d.stK2); set('st-k3', d.stK3);
+  set('st-y1', d.stY1); set('st-y2', d.stY2); set('st-y3', d.stY3);
+  set('st-o1', d.stO1); set('st-o2', d.stO2); set('st-o3', d.stO3);
+  set('sk-tools', d.skTools); set('sk-core', d.skCore); set('sk-lang', d.skLang); set('sk-platforms', d.skPlatforms);
+  set('sk1', d.sk1); set('sk2', d.sk2); set('sk3', d.sk3); set('sk4', d.sk4); set('sk5', d.sk5);
+  set('lg1', d.lg1); set('lg2', d.lg2); set('lg3', d.lg3);
+  set('f-updated', d.updated);
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+  document.documentElement.lang = lang;
+}
+</script>
+</body>
+</html>
